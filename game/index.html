@@ -372,7 +372,7 @@ function victory(){
 function gameOver(){
   G.state='lost';sfx.hurt();
   showSheet('🕯️ The lantern goes out',
-   `You fell on <b>floor ${G.floor}</b> after ${G.wins} victories and ${G.played} cards played. The stair keeps your deck — but the next Keeper starts wiser.`,
+   `You fell on <b>floor ${G.floor}</b> after ${G.wins} victories and ${G.played} cards played. `+(G.best>G.floor?`Your best climb remains <b>floor ${G.best}</b>.`:`That was your deepest climb yet.`)+` The stair keeps your deck — but the next Keeper starts wiser.`,
    [],'↻ New run',()=>{hideSheet();newRun((Math.random()*1e9)|0);});
 }
 /* ---------- rendering ---------- */
@@ -443,6 +443,7 @@ $('btnMap').onclick=()=>{if(G.state==='battle'){log('🗺 The stair behind you: 
 addEventListener('keydown',e=>{
   if(e.key>='1'&&e.key<='9')playCard(+e.key-1);
   if(e.key.toLowerCase()==='e')endTurn();
+  if(e.key.toLowerCase()==='m'){G.sound=!G.sound;$('btnSound').textContent=G.sound?'🔊 Sound on':'🔇 Sound off';}
 });
 newRun(+(params.get('seed')||20261213));
 const scene=params.get('scene')||'title';
